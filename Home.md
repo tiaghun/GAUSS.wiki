@@ -90,7 +90,7 @@ demoA frame:
 [[https://github.com/tiaghun/GAUSS/blob/master/example%20images/demoAframe.png]]
 
 # Animation
-While it is primarily used to draw static images in real time, the code can be *echo*'ed to a file in its raw format so that the image can be displayed on a machine without the GAUSS bindings. GAUSS can be combined with *cat* *sed* and *sleep* to easily create animations compatible with any Unix or Linux machine. There are two main methods to do this, the first is to script and save each frame individually, followed by using a shell script to *cat* each image in the right order. The second would be to script and save the entire animation as one image, and use sed to display the range of each frame. In either event the use of *sleep* in between each frame is highly recommended because the delay between the drawing of each frame is small enough that the animation would appear to pass in an instant on most if not all machines, and also adds more versatility as to how fast the animation is. If you want to see real-world examples of how to animate using GAUSS please see the demo animation script `demo.bash` under the /GAUSS/progress demo/ directory of this repository. You can also find the script used to make each frame of the animation in /GAUSS/progress demo/source.
+While it is primarily used to draw static images in real time, the code can be *echo*'ed to a file in its raw format so that the image can be displayed on a machine without the GAUSS bindings. GAUSS can be combined with *cat* *sed* and *sleep* to easily create animations compatible with any Unix or Linux machine. There are two main methods to do this, the first is to script and save each frame individually, followed by using a shell script to *cat* each image in the right order. The second would be to script and save the entire animation as one image, and use sed to display the range of each frame. In either event the use of *sleep* in between each frame is highly recommended because the delay between the drawing of each frame is small enough that the animation would appear to pass in an instant on most if not all machines, and also adds more versatility as to how fast the animation is. If you want to see real-world examples of how to animate using GAUSS please see the demo animation script `demo.bash` under the `/GAUSS/demo/progress animation/` directory of this repository. You can also find the script used to make each frame of the animation in `/GAUSS/demo/progress animation/source`.
 
 Below is a quick rundown of how to create a DOS/BASIC themed progress bar animation.
 
@@ -114,6 +114,6 @@ Alternate frame:
 
 [[https://github.com/tiaghun/GAUSS/blob/master/example%20images/progressFrameAlternate.png]]
 
-The `/progress demo/` folder in this repository contains 50 frames, one for every second percentile from 0 to 100, the source for the 100% frame, and a Bash script that demos animating the filling of this progress bar: 
+The `/demo/progress animation/` folder in this repository contains 50 frames, one for every second percentile from 0 to 100, the source for the 100% frame, and a Bash script that demos animating the filling of this progress bar: 
 
 [[https://github.com/tiaghun/GAUSS/blob/master/example%20images/progressDemoAnimation.gif]]
