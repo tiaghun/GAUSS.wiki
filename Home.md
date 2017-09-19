@@ -14,7 +14,7 @@ GAUSS uses static bindings to determine how to act. A list of them can be found 
 
 `${type&length)`: used to draw pixels of the specified type for the specified number of columns. Options for `type` are: *p* (solid pixel), *lm* (light dot-mesh), and *dm* (dark dot-mesh). Options for `length` are: *1-83* (contiguous pixels, will wrap if exceeds line length.).
 
-`${break}`: used to signify all following pixels should be drawn on the next line down.
+`$break`: used to signify all following pixels should be drawn on the next line down.
 
 # Drawing and saving a static graphic
 Let's start with a basic example for drawing a single monochrome line. It should be said that GAUSS is meant to be used to draw in real time, so do not press enter after each command, rather they should be chained together to form a single line. First we'll need to signify the beginning of the script, so type the following:
@@ -39,7 +39,7 @@ Now we need to signify the end of the script so that the rest of the terminal is
 
 Go ahead and press enter, and you should now have something like this in your terminal:
 
-[[https://github.com/tiaghun/GAUSS/blob/master/example%20images/line.png]]
+[[https://github.com/tiaghun/GAUSS/blob/master/example%20images/blueLine.png]]
 
 While a good start this only allows you to do something very limited, so lets try a more complex script. This will display two lines, one that is green, and another below it that is half solid red, and half dark-mesh red:
 
@@ -47,7 +47,7 @@ While a good start this only allows you to do something very limited, so lets tr
 
 The result should look like this: 
 
-[[https://github.com/tiaghun/GAUSS/blob/master/example%20images/twoline.png]]
+[[https://github.com/tiaghun/GAUSS/blob/master/example%20images/greenRedLine.png]]
 
 Of course colour changes do not have to be saved for a new line, you can define a new colour at any point in the script:
 
@@ -55,13 +55,13 @@ Of course colour changes do not have to be saved for a new line, you can define 
 
 This will draw 10 yellow pixels, followed by two blue ones, and three purple ones:
 
-[[https://github.com/tiaghun/GAUSS/blob/master/example%20images/colour.png]]
+[[https://github.com/tiaghun/GAUSS/blob/master/example%20images/yellowBluePurpleLine.png]]
 
 Breaks are usually used for new lines, but pixels will overflow if the draw length exceeds the length of the line, so be careful!
 
 `$DRAW $clear${purple}${p83} $endDraw`
 
-[[https://github.com/tiaghun/GAUSS/blob/master/example%20images/overflow.png]]
+[[https://github.com/tiaghun/GAUSS/blob/master/example%20images/purpleLine.png]]
 
 You might want to save a more complex script so that the image can be used later, so lets try saving a script that combines all of these previous scripts into one and writing it to a file by appending the echo command for output:
 
@@ -69,23 +69,21 @@ You might want to save a more complex script so that the image can be used later
 
 This will output in a form that cannot be read as normal text, but you can use *cat* to read the file directly and it will display the image.
 
-[[https://github.com/tiaghun/GAUSS/blob/master/example%20images/cat.png]]
+[[https://github.com/tiaghun/GAUSS/blob/master/example%20images/readScript.png]]
 
-[[https://github.com/tiaghun/GAUSS/blob/master/example%20images/cat1.png]]
-
-[[https://github.com/tiaghun/GAUSS/blob/master/example%20images/file.png]]
+[[https://github.com/tiaghun/GAUSS/blob/master/example%20images/loadScript.png]]
 
 # Animation
 While it is primarily used to draw static images in real time, the code can be *echo*'ed to a file in its raw format so that the image can be displayed on a machine without the GAUSS bindings. GAUSS can be combined with *cat* *sed* and *sleep* to easily create animations compatible with any Unix or Linux machine. There are two main methods to do this, the first is to script and save each frame individually, followed by using a shell script to *cat* each image in the right order. The second would be to script and save the entire animation as one image, and use sed to display the range of each frame. In either event the use of *sleep* in between each frame is highly recommended because the delay between the drawing of each frame is small enough that the animation would appear to pass in an instant on most if not all machines, and also adds more versatility as to how fast the animation is. If you want to see real-world examples of how to animate using GAUSS please see the demo animation under the /GAUSS/demo/ directory of this repository. You can also find the script used to make each frame of the animation in /GAUSS/frame\ scripts/demoX.txt.
 
-demoB1.txt:
+demoA.txt:
 
-`$DRAW $clear${blue}${p76}$break${p10}${red}${dm1}${blue}${p2}${red}${dm1}${blue}${p2}${red}${dm3}${blue}${p2}${red}${dm1}${blue}${p3}${red}${dm1}${blue}${p4}${red}${dm3}${blue}${p43}$break${p10}${red}${dm1}${blue}${p2}${red}${dm1}${blue}${p2}${red}${dm1}${blue}${p4}${red}${dm1}${blue}${p3}${red}${dm1}${blue}${p3}${red}${dm1}${blue}${p3}${red}${dm1}${blue}${p42}$break${p10}${red}${dm4}${blue}${p2}${red}${dm3}${blue}${p2}${red}${dm1}${blue}${p3}${red}${dm1}${blue}${p3}${red}${dm1}${blue}${p3}${red}${dm1}${blue}${p42}$break${p10}${red}${dm1}${blue}${p2}${red}${dm1}${blue}${p2}${red}${dm1}${blue}${p4}${red}${dm1}${blue}${p3}${red}${dm1}${blue}${p3}${red}${dm1}${blue}${p3}${red}${dm1}${blue}${p42}$break${p10}${red}${dm1}${blue}${p2}${red}${dm1}${blue}${p2}${red}${dm3}${blue}${p2}${red}${dm3}${blue}${p1}${red}${dm3}${blue}${p2}${red}${dm3}${blue}${p43}$break${p76}$break${p29}${red}${dm1}${blue}${p3}${red}${dm1}${blue}${p3}${red}${dm1}${blue}${p3}${red}${dm3}${blue}${p3}${red}${dm3}${blue}${p3}${red}${dm1}${blue}${p3}${red}${dm4}${blue}${p15}$break${p29}${red}${dm1}${blue}${p2}${red}${dm1}${blue}${p1}${red}${dm1}${blue}${p2}${red}${dm1}${blue}${p2}${red}${dm1}${blue}${p3}${red}${dm1}${blue}${p2}${red}${dm1}${blue}${p2}${red}${dm1}${blue}${p2}${red}${dm1}${blue}${p3}${red}${dm1}${blue}${p3}${red}${dm1}${blue}${p14}$break${p29}${red}${dm1}${blue}${p1}${red}${dm1}${blue}${p3}${red}${dm1}${blue}${p1}${red}${dm1}${blue}${p2}${red}${dm1}${blue}${p3}${red}${dm1}${blue}${p2}${red}${dm1}${blue}${p2}${red}${dm1}${blue}${p2}${red}${dm1}${blue}${p3}${red}${dm1}${blue}${p3}${red}${dm1}${blue}${p14}$break${p29}${red}${dm2}${blue}${p5}${red}${dm2}${blue}${p2}${red}${dm1}${blue}${p3}${red}${dm1}${blue}${p2}${red}${dm3}${blue}${p3}${red}${dm1}${blue}${p3}${red}${dm1}${blue}${p3}${red}${dm1}${blue}${p14}$break${p29}${red}${dm1}${blue}${p7}${red}${dm1}${blue}${p3}${red}${dm3}${blue}${p3}${red}${dm1}${blue}${p2}${red}${dm1}${blue}${p2}${red}${dm3}${blue}${p1}${red}${dm4}${blue}${p15}$break${p76} $endDraw`									
+`$DRAW $clear${lgrey}${p10}${yellow}${p10}${cyan}${p10}${green}${p10}${purple}${p10}${red}${p10}${blue}${p10}${break}${lgrey}${p10}${yellow}${p10}${cyan}${p10}${green}${p10}${purple}${p10}${red}${p10}${blue}${p10}${break}${lgrey}${p10}${yellow}${p10}${cyan}${p10}${green}${p10}${purple}${p10}${red}${p10}${blue}${p10}${break}${lgrey}${p10}${yellow}${p10}${cyan}${p10}${green}${p10}${purple}${p10}${red}${p10}${blue}${p10}${break}${lgrey}${p10}${yellow}${p10}${cyan}${p10}${green}${p10}${purple}${p10}${red}${p10}${blue}${p10}${break}${lgrey}${p10}${yellow}${p10}${cyan}${p10}${green}${p10}${purple}${p10}${red}${p10}${blue}${p10}${break}${lgrey}${p10}${yellow}${p10}${cyan}${p10}${green}${p10}${purple}${p10}${red}${p10}${blue}${p10}${break}${lgrey}${p10}${yellow}${p10}${cyan}${p10}${green}${p10}${purple}${p10}${red}${p10}${blue}${p10}${break}${blue}${p10}${black}${p10}${purple}${p10}${black}${p10}${cyan}${p10}${black}${p10}${lgrey}${p10}${break}${blue}${p10}${black}${p10}${purple}${p10}${black}${p10}${cyan}${p10}${black}${p10}${lgrey}${p10}${break}${blue}${p12}${lgrey}${lm12}${blue}${p12}${black}${p20}${dgrey}${dm4}${black}${p10}${break}${blue}${p12}${lgrey}${lm12}${blue}${p12}${black}${p20}${dgrey}${dm4}${black}${p10}${break}${blue}${p12}${lgrey}${lm12}${blue}${p12}${black}${p20}${dgrey}${dm4}${black}${p10}${break}${blue}${p12}${lgrey}${lm12}${blue}${p12}${black}${p20}${dgrey}${dm4}${black}${p10} $endDraw`									
 
-demoB1 raw:
+demoA raw:
 
-[[https://github.com/tiaghun/GAUSS/blob/master/example%20images/data.png]]
+[[https://github.com/tiaghun/GAUSS/blob/master/example%20images/demoAraw.png]]
 
-demoB1 frame:
+demoA frame:
 
-[[https://github.com/tiaghun/GAUSS/blob/master/example%20images/hello.png]]
+[[https://github.com/tiaghun/GAUSS/blob/master/example%20images/demoAframe.png]]
