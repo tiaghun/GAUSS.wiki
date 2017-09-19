@@ -73,8 +73,9 @@ This will output in a form that cannot be read as normal text, but you can use *
 
 [[https://github.com/tiaghun/GAUSS/blob/master/example%20images/loadScript.png]]
 
-# Animation
-While it is primarily used to draw static images in real time, the code can be *echo*'ed to a file in its raw format so that the image can be displayed on a machine without the GAUSS bindings. GAUSS can be combined with *cat* *sed* and *sleep* to easily create animations compatible with any Unix or Linux machine. There are two main methods to do this, the first is to script and save each frame individually, followed by using a shell script to *cat* each image in the right order. The second would be to script and save the entire animation as one image, and use sed to display the range of each frame. In either event the use of *sleep* in between each frame is highly recommended because the delay between the drawing of each frame is small enough that the animation would appear to pass in an instant on most if not all machines, and also adds more versatility as to how fast the animation is. If you want to see real-world examples of how to animate using GAUSS please see the demo animation under the /GAUSS/demo/ directory of this repository. You can also find the script used to make each frame of the animation in /GAUSS/frame\ scripts/demoX.txt.
+#Advanced Static Drawings
+
+It is possible to make entire static images in GAUSS, as an example see the script and frame below, which mimic a TV station test screen.  
 
 demoA.txt:
 
@@ -87,3 +88,22 @@ demoA raw:
 demoA frame:
 
 [[https://github.com/tiaghun/GAUSS/blob/master/example%20images/demoAframe.png]]
+
+# Animation
+While it is primarily used to draw static images in real time, the code can be *echo*'ed to a file in its raw format so that the image can be displayed on a machine without the GAUSS bindings. GAUSS can be combined with *cat* *sed* and *sleep* to easily create animations compatible with any Unix or Linux machine. There are two main methods to do this, the first is to script and save each frame individually, followed by using a shell script to *cat* each image in the right order. The second would be to script and save the entire animation as one image, and use sed to display the range of each frame. In either event the use of *sleep* in between each frame is highly recommended because the delay between the drawing of each frame is small enough that the animation would appear to pass in an instant on most if not all machines, and also adds more versatility as to how fast the animation is. If you want to see real-world examples of how to animate using GAUSS please see the demo animation script `demo.bash` under the /GAUSS/progress demo/ directory of this repository. You can also find the script used to make each frame of the animation in /GAUSS/progress demo/source.
+
+Below is a quick rundown of how to create a DOS/BASIC themed progress bar animation.
+
+Here is the source: `$DRAW ${clear}${blue}${p80}${break}${p80}${break}${p80}${break}${p80}${break}${p80}${break}${p80}${break}${p80}${break}${p80}${break}${p80}${break}${p80}${break}${p80}${break}${p9}${dgrey}${dm51}${dgrey}${p2}${blue}${p18}${break}${p9}${dgrey}${dm1}${red}${p23}100%${p23}${dgrey}${p2}${blue}${p18}${break}${p9}${dgrey}${dm1}${p52}${blue}${p18}${break}${p80}${break}${p80}${break}${p80}${break}${p80}${break}${p80}${break}${p80}${break}${p80}${break}${p80}${break}${p80}${break}${p80}${break}${p80}${break}${p80} $endDraw`
+
+Here is the raw: [[https://github.com/tiaghun/GAUSS/tree/master/example%20images/progressRaw.png]]
+
+Here is the frame: [[https://github.com/tiaghun/GAUSS/tree/master/example%20images/progressFrame.png]]
+
+We can then edit the number displayed, along with the colour and pixel data for the surrounding blocks, in order to easily create alternate versions of the frame, like this:
+
+Alternate raw: [[https://github.com/tiaghun/GAUSS/tree/master/example%20images/progressRawAlternate.png]]
+
+Alternate frame: [[https://github.com/tiaghun/GAUSS/tree/master/example%20images/progressFrameAlternate.png]]
+
+The `/progress demo/` folder in this repository contains 50 frames, one for every second percentile from 0 to 100, the source for the 100% frame, and a Bash script that demos animating the filling of this progress bar: 
