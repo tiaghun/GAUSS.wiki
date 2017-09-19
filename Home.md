@@ -73,7 +73,7 @@ This will output in a form that cannot be read as normal text, but you can use *
 
 [[https://github.com/tiaghun/GAUSS/blob/master/example%20images/loadScript.png]]
 
-#Advanced Static Drawings
+# Advanced Static Drawings
 
 It is possible to make entire static images in GAUSS, as an example see the script and frame below, which mimic a TV station test screen.  
 
@@ -96,14 +96,24 @@ Below is a quick rundown of how to create a DOS/BASIC themed progress bar animat
 
 Here is the source: `$DRAW ${clear}${blue}${p80}${break}${p80}${break}${p80}${break}${p80}${break}${p80}${break}${p80}${break}${p80}${break}${p80}${break}${p80}${break}${p80}${break}${p80}${break}${p9}${dgrey}${dm51}${dgrey}${p2}${blue}${p18}${break}${p9}${dgrey}${dm1}${red}${p23}100%${p23}${dgrey}${p2}${blue}${p18}${break}${p9}${dgrey}${dm1}${p52}${blue}${p18}${break}${p80}${break}${p80}${break}${p80}${break}${p80}${break}${p80}${break}${p80}${break}${p80}${break}${p80}${break}${p80}${break}${p80}${break}${p80}${break}${p80} $endDraw`
 
-Here is the raw: [[https://github.com/tiaghun/GAUSS/tree/master/example%20images/progressRaw.png]]
+Here is the raw:
 
-Here is the frame: [[https://github.com/tiaghun/GAUSS/tree/master/example%20images/progressFrame.png]]
+[[https://github.com/tiaghun/GAUSS/blob/master/example%20images/progressRaw.png]]
+
+Here is the frame: 
+
+[[https://github.com/tiaghun/GAUSS/blob/master/example%20images/progressFrameOriginal.png]]
 
 We can then edit the number displayed, along with the colour and pixel data for the surrounding blocks, in order to easily create alternate versions of the frame, like this:
 
-Alternate raw: [[https://github.com/tiaghun/GAUSS/tree/master/example%20images/progressRawAlternate.png]]
+Alternate raw: 
 
-Alternate frame: [[https://github.com/tiaghun/GAUSS/tree/master/example%20images/progressFrameAlternate.png]]
+[[https://github.com/tiaghun/GAUSS/blob/master/example%20images/progressRawAlternate.png]]
+
+Alternate frame: 
+
+[[https://github.com/tiaghun/GAUSS/blob/master/example%20images/progressFrameAlternate.png]]
 
 The `/progress demo/` folder in this repository contains 50 frames, one for every second percentile from 0 to 100, the source for the 100% frame, and a Bash script that demos animating the filling of this progress bar: 
+
+[[https://github.com/tiaghun/GAUSS/blob/master/example%20images/progressDemoAnimation.gif]]
